@@ -3,8 +3,10 @@ interests: |
 
   KEEP: anything substantively about ML, AI, LLMs, or agent development —
   models, training, inference, evaluation, retrieval/embeddings, agents,
-  applied AI systems, ML infrastructure, AI/ML research from these companies.
-  When in doubt whether a post is "ML enough", keep it.
+  applied AI systems, ML infrastructure, AI/ML research. Also keep posts on
+  data science, statistics, and experimentation — A/B testing, metrics,
+  causal inference, applied statistics.
+  When in doubt whether a post fits, keep it.
 
   DROP: everything else from these blogs — general backend, infra,
   databases, networking, frontend, mobile, security, devops, hiring,
