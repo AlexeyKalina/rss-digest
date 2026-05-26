@@ -1,0 +1,57 @@
+interests: |
+  I'm a senior ML engineer. My RSS feed is tech company engineering blogs.
+
+  KEEP: anything substantively about ML, AI, LLMs, or agent development —
+  models, training, inference, evaluation, retrieval/embeddings, agents,
+  applied AI systems, ML infrastructure, AI/ML research from these companies.
+  When in doubt whether a post is "ML enough", keep it.
+
+  DROP: everything else from these blogs — general backend, infra,
+  databases, networking, frontend, mobile, security, devops, hiring,
+  culture, post-mortems that aren't about ML systems, product launches
+  and business updates with no AI/ML content.
+
+schedule_hint: "Mon 08:00 Europe/Lisbon"
+
+caps:
+  max_items_per_feed_to_llm: 30
+  first_run_keep_recent: 5
+  rss_content_truncate_chars: 1500
+  send_empty_digest: false
+
+llm:
+  filter_model: claude-haiku-4-5-20251001
+  topic_model: claude-haiku-4-5-20251001
+  max_concurrent_feeds: 4
+
+feeds:
+  - name: DropBox
+    url: https://dropbox.tech/feed
+  - name: Meta
+    url: https://code.facebook.com/posts/rss
+  - name: Slack
+    url: https://slack.engineering/feed
+  - name: Netflix
+    url: http://techblog.netflix.com/feeds/posts/default
+  - name: Spotify
+    url: http://labs.spotify.com/feed/
+  - name: GitHub
+    url: https://github.blog/category/engineering/feed/
+  - name: VK
+    url: https://habr.com/en/rss/company/vk/blog/?fl=ru%2Cen
+  - name: Yelp
+    url: http://engineeringblog.yelp.com/feed.xml
+  - name: Microsoft
+    url: https://devblogs.microsoft.com/engineering-at-microsoft/feed/
+  - name: Ebay
+    url: https://tech.ebayinc.com/rss/
+  - name: Airbnb
+    url: https://airbnb.tech/feed/
+  - name: Pinterest
+    url: https://medium.com/feed/pinterest-engineering
+  - name: Anthropic
+    url: https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml
+  - name: Google Research
+    url: https://research.google/blog/rss/
+  - name: Google DeepMind
+    url: https://blog.google/technology/google-deepmind/rss/

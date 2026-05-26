@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>RSS digest — {{ date }}</title>
+  </head>
+  <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 720px; margin: 0 auto; padding: 24px; color: #222;">
+    <h1 style="font-size: 20px; margin: 0 0 4px;">RSS digest — {{ date }}</h1>
+    <p style="color: #666; margin: 0 0 24px;">
+      {{ digest.total_items }} item{% if digest.total_items != 1 %}s{% endif %}
+      across {{ digest.sections|length }} topic{% if digest.sections|length != 1 %}s{% endif %},
+      from {{ digest.total_feeds }} feed{% if digest.total_feeds != 1 %}s{% endif %}.
+    </p>
+
+    {% if digest.errors %}
+    <div style="background: #fff3cd; border-left: 3px solid #d39e00; padding: 8px 12px; margin: 0 0 24px; font-size: 13px;">
+      <strong>Run had {{ digest.errors|length }} error(s):</strong>
+      <ul style="margin: 4px 0 0 16px; padding: 0;">
+        {% for err in digest.errors %}<li>{{ err }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% for section in digest.sections %}
+    <section style="margin: 0 0 28px;">
+      <h2 style="font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; color: #555; border-bottom: 1px solid #eee; padding-bottom: 4px; margin: 0 0 12px;">
+        {{ section.bucket }} <span style="color: #999; font-weight: normal;">({{ section.items|length }})</span>
+      </h2>
+      {% for item in section.items %}
+      <div style="margin: 0 0 14px;">
+        <div>
+          {% if item.link %}
+          <a href="{{ item.link }}" style="color: #0a58ca; text-decoration: none; font-weight: 600;">{{ item.title }}</a>
+          {% else %}
+          <span style="font-weight: 600;">{{ item.title }}</span>
+          {% endif %}
+        </div>
+        {% if item.summary %}
+        <div style="color: #444; font-size: 14px; margin-top: 2px;">{{ item.summary }}</div>
+        {% endif %}
+        <div style="color: #888; font-size: 12px; margin-top: 2px;">{{ item.feed_name }}</div>
+      </div>
+      {% endfor %}
+    </section>
+    {% endfor %}
+
+    {% if not digest.sections %}
+    <p style="color: #888;">Nothing new this week.</p>
+    {% endif %}
+  </body>
+</html>

@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly RSS digest
+
+[Timer]
+OnCalendar=Mon 08:00
+Persistent=true
+Unit=rss-digest.service
+
+[Install]
+WantedBy=timers.target
