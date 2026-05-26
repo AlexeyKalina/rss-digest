@@ -5,8 +5,9 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
+User=root
 WorkingDirectory=/opt/rss-digest
-EnvironmentFile=/opt/rss-digest/.env
-ExecStart=/usr/local/bin/uv run rss-digest run
+Environment="PATH=/root/.local/bin:/opt/rss-digest/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+ExecStart=/root/.local/bin/uv run rss-digest run
 StandardOutput=journal
 StandardError=journal
