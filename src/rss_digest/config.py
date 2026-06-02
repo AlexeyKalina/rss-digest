@@ -27,7 +27,6 @@ class LLMConfig(BaseModel):
 
 class AppConfig(BaseModel):
     interests: str
-    schedule_hint: str | None = None
     caps: Caps = Field(default_factory=Caps)
     llm: LLMConfig = Field(default_factory=LLMConfig)
     feeds: list[FeedConfig]

@@ -13,8 +13,6 @@ interests: |
   culture, post-mortems that aren't about ML systems, product launches
   and business updates with no AI/ML content.
 
-schedule_hint: "Mon 08:00 Europe/Lisbon"
-
 caps:
   max_items_per_feed_to_llm: 30
   first_run_keep_recent: 5
